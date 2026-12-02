@@ -36,6 +36,10 @@ while IFS= read -r -d '' f; do
   if [[ "$base" == "CIRCUITO.md" ]]; then
     continue
   fi
+  # Prompt que Roberto le copia a su agente local, no es ficha de un bot de la flota.
+  if [[ "$base" == "prompt-agente-local.md" ]]; then
+    continue
+  fi
 
   if ! grep -qF "$REQUIRED" "$f"; then
     echo "FALTA la línea de CIRCUITO.md: $rel"

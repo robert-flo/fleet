@@ -51,7 +51,7 @@ One end-to-end slice of a Proyecto's code (backend, frontend, iOS, Android…).
 Retired by ADR 0014: it was one manager bot per Proyecto, over all its PMs. Eggbot coordinates work that crosses Áreas.
 
 ## Hierarchy
-Roberto > CEO (eggbot) > PMs (one per Proyecto or Área) > Workers (specialized, per spec). ADR 0015 replaces ADR 0014's single-PM model.
+Roberto > CEO (eggbot) > PMs (one per Proyecto or Área) > Workers (specialized, per spec). ADR 0015 replaces ADR 0014's single-PM model. OS sits outside that chain: Roberto or the CEO invokes it directly for a oneshot ticket.
 
 ## Piloto
 Retired by ADR 0014: the first run of Etapa 1 with a single per-project PM.
@@ -60,19 +60,23 @@ Retired by ADR 0014: the first run of Etapa 1 with a single per-project PM.
 A TickTick project group (folder, kanban view) holding several lists. Each PM owns exactly one Board, and it is its only area of action in TickTick; columns come from the TickTick Plantilla.
 
 ## Ficha
-A bot's small instruction file, `bots/<NOMBRE>.md` in robert-flo/fleet, copied from `templates/ficha-pm.md` or `templates/ficha-worker.md`: its data and the list of rule files it loads (ADR 0015).
+A bot's small instruction file, `bots/<NOMBRE>.md` in robert-flo/fleet, copied from `templates/ficha-pm.md`, `templates/ficha-worker.md`, `templates/ficha-reviewer.md` or `templates/ficha-os.md`: its data and the list of rule files it loads (ADR 0015).
 _Avoid_: putting rules in the profile description.
 
 ## Mensaje de arranque
-The first message a bot's creator (the CEO for a PM, the PM for its Workers) sends it with SendToAgent right after CreateAgent, pointing it to its Ficha. It is the reliable channel for instructions; the profile description is not (ADR 0015, 0016).
+The first message a bot's creator (the CEO for a PM or an OS, the PM for its Workers) sends it with SendToAgent right after CreateAgent, pointing it to its Ficha. It is the reliable channel for instructions; the profile description is not (ADR 0015, 0016). The OS start-message template is in `templates/os.md`.
 
 ## Log
 A trace line `[log: <instrucción> · fuente=<origen>]` at the top of a bot's chat message, showing which rule it applied and where it came from; the first message carries the self-check of loaded files. Convention and on/off switch: `templates/logs.md`.
 _Avoid_: using logs in issues, PRs or commits.
 
 ## Trío
-The fixed team of one project: `PM-<project>`, `WK-<project>` and `RV-<project>` (ADR 0019). pj-fleet has no trío, only RV-pj-fleet (ADR 0020).
+The fixed team of one project: `PM-<project>`, `WK-<project>` and `RV-<project>` (ADR 0019). pj-fleet has no trío, only RV-pj-fleet (ADR 0020). OS is not a member of the Trío.
 _Avoid_: equipo, squad.
+
+## OS
+A oneshot surgical Grok Bot that takes one ticket at a time from end to end without the Trío (no PM, no RV). Rules: `templates/os.md`; data: its Ficha, copied from `templates/ficha-os.md` as `bots/OS-<proyecto>.md` or `bots/OS-prueba.md`. No subagents, no `/code-review`, no TDD. It auto-merges only with Door: two-way and Blast Radius: Low; a change to any role's policy is Medium and goes through the Trío. Specs: [pj-template#120](https://github.com/robert-flo/pj-template/issues/120), [ravn-trio#87](https://github.com/robert-flo/ravn-trio/issues/87), [HR-CLAVIS#279](https://github.com/robert-flo/HR-CLAVIS/issues/279).
+_Avoid_: FX, treating OS as a fourth member of the Trío.
 
 ## PC
 Roberto's own computer, gracie (Omarchy, user `tanjiro`, projects in `~/Work/tries`). Every bot of a Trío, and RV-pj-fleet (ADR 0022), may do machine work there under `templates/tu-pc.md` (ADR 0022). Repo code still goes through cloud agents; nobody commits or pushes from the PC.

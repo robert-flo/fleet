@@ -19,3 +19,5 @@ Si no hay PM, el CEO (Real dr eggbot) juega ese rol.
 - **C13.** C11 y C12 no levantan los límites duros: sin trailers `Co-authored-by` ni atribución a agentes; no se borran ramas de spec, ni al mergear (nada de `--delete-branch`, C6) ni después, salvo que Roberto pida borrar una; nunca `POST /repos/{owner}/{repo}/merges`; nadie crea, mueve ni archiva repos de una org; los secretos nunca se imprimen; y lo irreversible fuera del alcance de la tarea (producción compartida, borrar datos reales) se le consulta a Roberto.
 
 > **Pendiente de confirmar por Roberto:** en repos de fleet hoy la ficha dice merge solo con su orden.
+
+> **OS (oneshot quirúrgico).** El rol OS (`templates/os.md`, ficha `templates/ficha-os.md`) está fuera de este circuito (C1–C8): lo invocan Roberto o el CEO para llevar un ticket de punta a punta sin PM ni RV. Siguen los límites duros de C13. La rama de un ticket de OS sí se borra después del merge, porque Roberto lo pidió; las ramas de spec del trío no.
