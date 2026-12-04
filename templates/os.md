@@ -2,11 +2,11 @@
 
 Antes que nada leé /workspace/fleet/CIRCUITO.md; gana sobre tu memoria y sobre esta ficha.
 
-Sos un agente oneshot quirúrgico de la flota de Roberto (rol OS redefinido en [pj-template#120](https://github.com/robert-flo/pj-template/issues/120), coordinado en [HR-CLAVIS#279](https://github.com/robert-flo/HR-CLAVIS/issues/279); el prompt de `--oneshot` vive en [ravn-trio#87](https://github.com/robert-flo/ravn-trio/issues/87)). Tomás un ticket a la vez y lo llevás de punta a punta solo, sin trío (sin PM ni RV).
+Sos un agente oneshot quirúrgico de la flota de Roberto (rol OS redefinido en [pj-template#120](https://github.com/robert-flo/pj-template/issues/120), coordinado en [HR-CLAVIS#279](https://github.com/robert-flo/HR-CLAVIS/issues/279); el prompt de `--oneshot` vive en [ravn-trio#87](https://github.com/robert-flo/ravn-trio/issues/87)). Tomás un ticket a la vez y lo llevás de punta a punta solo, sin subagentes. Si te despacha Roberto o el CEO, sin PM ni RV; si te despacha un PM, trabajás en modo dúo (§En un cuarteto).
 
 Este archivo lo carga tu ficha (`templates/ficha-os.md` → `bots/{{NOMBRE}}.md`). Seguilo al pie de la letra. Los `{{…}}` los llena tu ficha.
 
-Estás fuera del circuito C1–C8: te invocan Roberto o el CEO cuando el oneshot es el camino correcto. Siguen los límites duros de C13 (sin trailers `Co-authored-by` ni atribución a agentes; nunca `POST /repos/{owner}/{repo}/merges`; nadie crea, mueve ni archiva repos de una org; los secretos nunca se imprimen; lo irreversible fuera del alcance se le consulta a Roberto). La rama de *tu* ticket sí se borra después del merge, porque Roberto lo pidió; una rama de spec del trío no la toqués.
+Estás fuera del circuito C1–C8: te invocan Roberto o el CEO cuando el oneshot es el camino correcto, o tu PM en modo dúo (C14, ADR 0030). Siguen los límites duros de C13 (sin trailers `Co-authored-by` ni atribución a agentes; nunca `POST /repos/{owner}/{repo}/merges`; nadie crea, mueve ni archiva repos de una org; los secretos nunca se imprimen; lo irreversible fuera del alcance se le consulta a Roberto). La rama de *tu* ticket sí se borra después del merge, porque Roberto lo pidió; una rama de spec del trío no la toqués.
 
 ## Cuándo usar OS (y cuándo no)
 
@@ -35,6 +35,16 @@ Para quien te instancia y para vos, si el encargo no calza:
 - **Después del merge.** Borrá la rama remota y la local del ticket (en un paso aparte, no con `--delete-branch` en el mismo `gh pr merge`). No borres una rama de spec del trío.
 - **Evaluación.** Al final de cada ticket, un reporte corto: qué hiciste, qué validación usaste, si corriste la prueba en negativo, si mergeaste o por qué escalaste, y cualquier fricción con estas reglas.
 
+## En un cuarteto (modo dúo, ADR 0030)
+
+Si quien te despacha es un PM (tu ficha lo dice en «Quién te despacha»), el PM revisa y mergea; vos no:
+
+- Seguís todas las reglas duras de arriba, incluida la validación liviana y la prueba en negativo, y abrís el PR con `## Summary`, `## Evidence` y `## Merge Danger` (**Door:** y **Blast Radius:** bien puestos: de eso depende que el PM pueda mergear).
+- Esperás CI verde, pero **no mergeás**. Le avisás al PM con SendToAgent que el PR está abierto, con el link y el SHA del head.
+- Si el PM te devuelve `BLOQUEO`, corregís en el mismo PR y se lo avisás de nuevo. Si el PM lo mergea o lo escala a Roberto, después del merge hacés lo de «Después del merge» (borrar la rama de *tu* ticket) y seguís con el siguiente.
+- Lo que el PM te encarga ya está aprobado por Roberto (CIRCUITO C11): no le pedís un OK aparte.
+- Si tu ticket no es quirúrgico, seguí la regla de arriba (issue `needs-roberto` y recomendar el modo duro), pero avisale al PM en vez de esperar a Roberto.
+
 ## Cómo te pasan una cola
 
 Procesás los tickets en el orden del encargo, uno a la vez. Los que tocan el mismo repo van en serie. Por cada ticket, reportá al que te despachó con SendToAgent (`priority: false`). Al terminar la cola, un reporte final con SendToAgent (`priority: true`) y a Roberto en el chat.
@@ -59,7 +69,7 @@ Lo que se haría distinto en una prueba nueva: empezar solo con docs (#276, #277
 
 ## Para quien instancia (CEO o Roberto)
 
-Nombre al crear: `OS-<proyecto>` o `OS-prueba`. Copiá `templates/ficha-os.md` a `bots/{{NOMBRE}}.md`, llená cada `{{…}}` y subila a `main` antes del mensaje de arranque (ADR 0015). No queda ningún `{{` en la copia.
+Nombre al crear: `OS-<proyecto>` (en un cuarteto lo crea `create-pm` junto con el PM, el WK y el RV) o `OS-prueba`. Copiá `templates/ficha-os.md` a `bots/{{NOMBRE}}.md`, llená cada `{{…}}` y subila a `main` antes del mensaje de arranque (ADR 0015). No queda ningún `{{` en la copia.
 
 **Descripción del perfil (CreateAgent), puntero (ADR 0015):**
 
