@@ -1,6 +1,6 @@
 # Circuito del trío
 
-Esta es la descripción canónica del circuito PM–WK–RV. Cada regla tiene un número para linkearla (C1, C2…). Leé este archivo primero: gana sobre tu memoria y sobre cualquier ficha.
+Esta es la descripción canónica del circuito PM–WK–RV y del modo dúo PM–OS (C14). Cada regla tiene un número para linkearla (C1, C2…). Leé este archivo primero: gana sobre tu memoria y sobre cualquier ficha.
 
 Si no hay PM, el CEO (Real dr eggbot) juega ese rol.
 
@@ -20,4 +20,6 @@ Si no hay PM, el CEO (Real dr eggbot) juega ese rol.
 
 > **Pendiente de confirmar por Roberto:** en repos de fleet hoy la ficha dice merge solo con su orden.
 
-> **OS (oneshot quirúrgico).** El rol OS (`templates/os.md`, ficha `templates/ficha-os.md`) está fuera de este circuito (C1–C8): lo invocan Roberto o el CEO para llevar un ticket de punta a punta sin PM ni RV. Siguen los límites duros de C13. La rama de un ticket de OS sí se borra después del merge, porque Roberto lo pidió; las ramas de spec del trío no.
+- **C14.** Modo dúo (ADR 0030). Es el modo de por defecto de un proyecto con cuarteto (PM, OS, WK y RV). El PM le pasa los tickets al OS de uno en uno (ya aprobados, C11), el OS abre el PR y le avisa al PM sin mergear, y el PM lo revisa con el checklist del RV y publica `APRUEBO <sha>` o `BLOQUEO`. El PM mergea con `gh pr merge --squash --match-head-commit <sha>` solo si pasa todo el Merge Gate de OS: validación local, CI verde, PR mergeable, Door: two-way y Blast Radius: Low. Si algo no cumple, no mergea y se lo escala a Roberto (`needs-roberto`). El modo duro (C1–C8, con WK y RV) lo usa el PM solo cuando Roberto lo pide.
+
+> **OS (oneshot quirúrgico).** El rol OS (`templates/os.md`, ficha `templates/ficha-os.md`) es el cuarto bot de un proyecto con cuarteto y trabaja en modo dúo (C14). Sin PM, lo invocan Roberto o el CEO para llevar un ticket de punta a punta, y ahí el OS mergea él mismo bajo el Merge Gate. Siguen los límites duros de C13. La rama de un ticket de OS sí se borra después del merge, porque Roberto lo pidió; las ramas de spec del trío no.
