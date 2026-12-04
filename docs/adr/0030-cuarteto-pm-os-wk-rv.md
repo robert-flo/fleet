@@ -27,5 +27,5 @@ ADR 0019 fijó tres bots por proyecto: PM, WK y RV. El rol OS (oneshot quirúrgi
 - La skill `create-pm` (fuera de este repo) crea los cuatro bots y la ficha del OS.
 
 ## Aplicado en haku (primer cuarteto)
-- Proyecto `haku`: org `haku-os`; repos `haku-os/haku` (monorepo con `vault/`, `home/` de chezmoi y `tui/`), `haku-os/haku-arch` (repo de pacman) y `haku-os/HR-HAKU` (home repo de los agentes). Rama por defecto `main` en los tres.
-- El tablero son los Issues de `haku-os/HR-HAKU`, sin TickTick.
+- Proyecto `haku`: org `haku-os` con los repos `haku-os/haku` (monorepo con `vault/`, `home/` de chezmoi y `tui/`) y `haku-os/haku-arch` (repo de pacman). El home repo de los agentes es `robert-flo/HR-HAKU`, privado y fuera de la org. Rama por defecto `master` en los tres.
+- El tablero son los Issues de `robert-flo/HR-HAKU`, sin TickTick.
